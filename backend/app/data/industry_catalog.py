@@ -1,0 +1,285 @@
+from typing import TypedDict
+
+
+class IndustryCourseSpec(TypedDict):
+    slug: str
+    title: str
+    category: str
+    difficulty_level: str
+    short_description: str
+    detailed_description: str
+    estimated_minutes: int
+    prerequisites: list[str]
+    learning_objectives: list[str]
+    skills_gained: list[str]
+    completion_criteria: str
+    topic_slugs: list[str]
+    modules: list[dict[str, object]]
+
+
+class LearningPathSpec(TypedDict):
+    slug: str
+    title: str
+    category: str
+    summary: str
+    course_slugs: list[str]
+    projects: list[str]
+    outcomes: list[str]
+
+
+LEARNING_PATHS: list[LearningPathSpec] = [
+    {
+        "slug": "python-developer-path",
+        "title": "Python Developer Path",
+        "category": "Programming Languages",
+        "summary": "Progress from core Python fundamentals and data structures to backend APIs, testing, and clean engineering.",
+        "course_slugs": ["python-foundations", "python-language", "fastapi", "unit-testing", "clean-code"],
+        "projects": ["Command-line task manager", "RESTful note-taking API with tests"],
+        "outcomes": ["Write idiomatic Python", "Build and test backend endpoints", "Apply clean code structure"],
+    },
+    {
+        "slug": "java-developer-path",
+        "title": "Java Developer Path",
+        "category": "Programming Languages",
+        "summary": "Build strong object-oriented foundations in Java, master design patterns, and create enterprise services with Spring Boot.",
+        "course_slugs": ["java-language", "object-oriented-programming", "design-patterns", "spring-boot", "unit-testing"],
+        "projects": ["Inventory domain model with OOP & design patterns", "Spring Boot service with layered architecture"],
+        "outcomes": ["Model typed domain objects", "Apply reusable design patterns", "Develop structured Java services"],
+    },
+    {
+        "slug": "full-stack-web-developer-path",
+        "title": "Full Stack Web Developer Path",
+        "category": "Frontend & Backend Development",
+        "summary": "Combine semantic HTML, responsive CSS, JavaScript/TypeScript, React, APIs, and relational databases end to end.",
+        "course_slugs": ["html-course", "css-course", "responsive-web-design", "javascript-language", "react-js", "rest-api-development", "sql-fundamentals"],
+        "projects": ["Responsive multi-page web app", "Full-stack task tracker backed by SQL"],
+        "outcomes": ["Build accessible responsive UIs", "Manage client & server state", "Design relational data queries"],
+    },
+    {
+        "slug": "frontend-developer-path",
+        "title": "Frontend Developer Path",
+        "category": "Frontend Development",
+        "summary": "Craft accessible, responsive, and high-performing interfaces across HTML, CSS, Tailwind, TypeScript, and React.",
+        "course_slugs": ["html-course", "css-course", "responsive-web-design", "tailwind-css", "typescript-language", "react-js", "web-accessibility", "frontend-performance-optimization"],
+        "projects": ["Accessible component library", "Responsive dashboard with performance budget"],
+        "outcomes": ["Structure semantic & accessible markup", "Build responsive layouts", "Optimize rendering and bundle performance"],
+    },
+    {
+        "slug": "backend-developer-path",
+        "title": "Backend Developer Path",
+        "category": "Backend Development",
+        "summary": "Design resilient APIs, authentication flows, SQL schemas, caching, and microservice boundaries.",
+        "course_slugs": ["node-js", "fastapi", "rest-api-development", "authentication-and-authorization", "postgresql", "redis", "microservices-architecture"],
+        "projects": ["Authenticated REST API with role checks", "Database-backed service with caching"],
+        "outcomes": ["Design clean REST & API contracts", "Enforce auth & data integrity", "Tune relational and cache storage"],
+    },
+    {
+        "slug": "ai-and-ml-engineer-path",
+        "title": "AI and Machine Learning Engineer Path",
+        "summary": "Build practical AI intuition from ML fundamentals and neural networks to LLM prompting, RAG, agents, and evaluation.",
+        "course_slugs": ["artificial-intelligence-fundamentals", "machine-learning-fundamentals", "supervised-learning", "neural-networks", "generative-ai", "prompt-engineering", "retrieval-augmented-generation", "ai-agents-and-agentic-workflows", "model-evaluation", "responsible-ai"],
+        "projects": ["Evaluated classification pipeline", "Grounded Q&A workflow with retrieval and evaluation checks"],
+        "outcomes": ["Frame ML and LLM tasks clearly", "Ground responses with retrieval", "Evaluate quality, safety, and failure modes"],
+    },
+    {
+        "slug": "data-analyst-path",
+        "title": "Data Analyst Path",
+        "category": "Data Science and Analytics",
+        "summary": "Clean, query, visualize, and interpret tabular data with SQL, spreadsheets, exploratory analysis, and BI tools.",
+        "course_slugs": ["sql-fundamentals", "data-analytics-with-sql", "microsoft-excel", "exploratory-data-analysis", "data-visualization", "power-bi", "tableau"],
+        "projects": ["Sales & retention SQL analysis", "Interactive KPI dashboard report"],
+        "outcomes": ["Write analytical SQL queries", "Perform exploratory data checks", "Present clear visual insights"],
+    },
+    {
+        "slug": "data-scientist-path",
+        "title": "Data Scientist Path",
+        "category": "Data Science and Analytics",
+        "summary": "Combine statistical reasoning, NumPy/Pandas workflows, visualization, and machine learning modeling.",
+        "course_slugs": ["data-science-fundamentals", "statistics-and-probability", "numpy", "pandas", "matplotlib", "exploratory-data-analysis", "machine-learning-fundamentals"],
+        "projects": ["Data preparation & statistical summary notebook", "End-to-end predictive modeling workflow"],
+        "outcomes": ["Apply statistics carefully", "Transform datasets in Pandas/NumPy", "Train and validate baseline models"],
+    },
+    {
+        "slug": "cloud-engineer-path",
+        "title": "Cloud Engineer Path",
+        "category": "Cloud Computing and DevOps",
+        "summary": "Learn cloud architecture fundamentals, major cloud providers, networking/IAM, infrastructure as code, and deployment.",
+        "course_slugs": ["cloud-computing-fundamentals", "aws-fundamentals", "microsoft-azure-fundamentals", "google-cloud-fundamentals", "terraform", "cloud-deployment", "monitoring-and-logging"],
+        "projects": ["Infrastructure-as-code environment blueprint", "Cloud deployment & observability checklist"],
+        "outcomes": ["Compare cloud service models", "Provision repeatable infrastructure", "Monitor uptime and logs"],
+    },
+    {
+        "slug": "devops-engineer-path",
+        "title": "DevOps Engineer Path",
+        "category": "Cloud Computing and DevOps",
+        "summary": "Automate builds, containers, orchestration, CI/CD pipelines, and runtime observability.",
+        "course_slugs": ["linux-fundamentals", "git-and-github", "docker", "kubernetes", "ci-cd", "jenkins", "monitoring-and-logging"],
+        "projects": ["Containerized service with automated CI pipeline", "Multi-service local deployment with health checks"],
+        "outcomes": ["Operate Linux & Git workflows", "Containerize and orchestrate apps", "Automate delivery and monitoring"],
+    },
+    {
+        "slug": "cybersecurity-beginner-path",
+        "title": "Cybersecurity Beginner Path",
+        "category": "Cybersecurity",
+        "summary": "Build practical security literacy across networking, OWASP Top 10, cryptography, secure coding, and IAM.",
+        "course_slugs": ["cybersecurity-fundamentals", "networking-fundamentals", "web-application-security", "owasp-top-10", "cryptography-fundamentals", "secure-coding", "identity-and-access-management", "security-operations-fundamentals"],
+        "projects": ["Web app threat & OWASP checklist", "Access-control & secret hygiene audit"],
+        "outcomes": ["Identify common web & auth risks", "Apply least-privilege access", "Write defensive input validation"],
+    },
+    {
+        "slug": "android-developer-path",
+        "title": "Android Developer Path",
+        "category": "Mobile App Development",
+        "summary": "Build mobile interfaces and applications using Kotlin, Android fundamentals, mobile UX, and app testing.",
+        "course_slugs": ["kotlin-language", "android-development", "kotlin-for-android", "mobile-ui-ux", "mobile-app-testing"],
+        "projects": ["Multi-screen mobile app prototype", "Mobile UI & state test suite"],
+        "outcomes": ["Write Kotlin for mobile apps", "Design mobile-friendly flows", "Test app states and edge cases"],
+    },
+]
+CATALOG_CATEGORIES: dict[str, list[tuple[str, str, str, list[str], int]]] = {
+    "Programming Languages": [
+        ("python-language", "Python", "Beginner to intermediate", ["variables-and-data-types", "functions", "basic-data-structures"], 150),
+        ("java-language", "Java", "Beginner to intermediate", ["object-oriented-programming", "basic-data-structures"], 165),
+        ("javascript-language", "JavaScript", "Beginner to intermediate", ["functions", "conditional-statements", "loops"], 160),
+        ("typescript-language", "TypeScript", "Intermediate", ["object-oriented-programming", "basic-data-structures"], 130),
+        ("c-language", "C", "Beginner to intermediate", ["programming-fundamentals", "variables-and-data-types", "loops"], 145),
+        ("cpp-language", "C++", "Intermediate", ["object-oriented-programming", "basic-data-structures"], 155),
+        ("csharp-language", "C#", "Beginner to intermediate", ["object-oriented-programming", "conditional-statements"], 150),
+        ("php-language", "PHP", "Beginner to intermediate", ["variables-and-data-types", "conditional-statements"], 125),
+        ("go-language", "Go", "Intermediate", ["functions", "basic-data-structures", "loops"], 135),
+        ("rust-language", "Rust", "Intermediate to advanced", ["variables-and-data-types", "functions", "basic-data-structures"], 170),
+        ("kotlin-language", "Kotlin", "Beginner to intermediate", ["object-oriented-programming", "functions"], 135),
+        ("swift-language", "Swift", "Beginner to intermediate", ["object-oriented-programming", "functions"], 135),
+        ("ruby-language", "Ruby", "Beginner to intermediate", ["functions", "basic-data-structures", "loops"], 120),
+        ("r-language", "R", "Beginner to intermediate", ["variables-and-data-types", "basic-data-structures"], 125),
+        ("dart-language", "Dart", "Beginner to intermediate", ["object-oriented-programming", "functions"], 120),
+        ("scala-language", "Scala", "Intermediate to advanced", ["functions", "basic-data-structures"], 145),
+    ],
+    "Frontend Development": [
+        ("html-course", "HTML", "Beginner", ["programming-fundamentals"], 95),
+        ("css-course", "CSS", "Beginner", ["programming-fundamentals"], 110),
+        ("responsive-web-design", "Responsive Web Design", "Beginner to intermediate", ["programming-fundamentals"], 105),
+        ("bootstrap-course", "Bootstrap", "Beginner to intermediate", ["programming-fundamentals"], 85),
+        ("tailwind-css", "Tailwind CSS", "Beginner to intermediate", ["programming-fundamentals"], 95),
+        ("react-js", "React.js", "Intermediate", ["functions", "basic-data-structures"], 150),
+        ("angular-course", "Angular", "Intermediate to advanced", ["object-oriented-programming", "basic-data-structures"], 155),
+        ("vue-js", "Vue.js", "Intermediate", ["functions", "basic-data-structures"], 130),
+        ("next-js", "Next.js", "Intermediate to advanced", ["functions", "basic-data-structures"], 140),
+        ("web-accessibility", "Web Accessibility", "Beginner to intermediate", ["conditional-statements"], 90),
+        ("frontend-performance-optimization", "Frontend Performance Optimization", "Intermediate to advanced", ["loops", "basic-data-structures"], 110),
+    ],
+    "Backend Development": [
+        ("node-js", "Node.js", "Intermediate", ["functions", "basic-data-structures"], 135),
+        ("express-js", "Express.js", "Intermediate", ["functions", "basic-data-structures"], 115),
+        ("fastapi-course", "FastAPI", "Intermediate", ["functions", "basic-data-structures"], 130),
+        ("django-course", "Django", "Intermediate", ["object-oriented-programming", "basic-data-structures"], 155),
+        ("flask-course", "Flask", "Beginner to intermediate", ["functions", "conditional-statements"], 110),
+        ("spring-boot-course", "Spring Boot", "Intermediate to advanced", ["object-oriented-programming", "basic-data-structures"], 165),
+        ("asp-net-core", "ASP.NET Core", "Intermediate to advanced", ["object-oriented-programming", "basic-data-structures"], 160),
+        ("rest-api-development", "REST API Development", "Intermediate", ["functions", "basic-data-structures"], 120),
+        ("graphql-course", "GraphQL", "Intermediate to advanced", ["basic-data-structures", "functions"], 115),
+        ("microservices-architecture", "Microservices Architecture", "Advanced", ["object-oriented-programming", "basic-data-structures"], 150),
+        ("authentication-and-authorization", "Authentication and Authorization", "Intermediate", ["conditional-statements", "functions"], 110),
+    ],
+    "Database and SQL": [
+        ("sql-fundamentals", "SQL Fundamentals", "Beginner", ["programming-fundamentals", "basic-data-structures"], 110),
+        ("mysql-course", "MySQL", "Beginner to intermediate", ["basic-data-structures"], 115),
+        ("postgresql-course", "PostgreSQL", "Intermediate", ["basic-data-structures"], 125),
+        ("sqlite-course", "SQLite", "Beginner", ["variables-and-data-types"], 85),
+        ("mongodb-course", "MongoDB", "Beginner to intermediate", ["basic-data-structures"], 110),
+        ("redis-course", "Redis", "Intermediate", ["basic-data-structures"], 95),
+        ("database-design", "Database Design", "Intermediate", ["basic-data-structures"], 115),
+        ("database-normalization", "Database Normalization", "Intermediate", ["basic-data-structures"], 95),
+        ("database-optimization", "Database Optimization", "Intermediate to advanced", ["loops", "basic-data-structures"], 120),
+        ("advanced-sql-queries", "Advanced SQL Queries", "Intermediate to advanced", ["conditional-statements", "basic-data-structures"], 120),
+        ("database-administration-fundamentals", "Database Administration Fundamentals", "Intermediate", ["conditional-statements", "loops"], 110),
+    ],
+    "Artificial Intelligence and Machine Learning": [
+        ("ai-fundamentals", "Artificial Intelligence Fundamentals", "Beginner", ["programming-fundamentals"], 100),
+        ("ml-fundamentals", "Machine Learning Fundamentals", "Beginner to intermediate", ["variables-and-data-types", "basic-data-structures"], 130),
+        ("supervised-learning", "Supervised Learning", "Intermediate", ["basic-data-structures", "functions"], 135),
+        ("unsupervised-learning", "Unsupervised Learning", "Intermediate", ["basic-data-structures", "loops"], 125),
+        ("deep-learning", "Deep Learning", "Intermediate to advanced", ["functions", "loops"], 150),
+        ("neural-networks", "Neural Networks", "Intermediate to advanced", ["functions", "variables-and-data-types"], 145),
+        ("nlp-course", "Natural Language Processing", "Intermediate to advanced", ["basic-data-structures", "functions"], 140),
+        ("computer-vision", "Computer Vision", "Intermediate to advanced", ["loops", "basic-data-structures"], 140),
+        ("generative-ai", "Generative AI", "Beginner to intermediate", ["programming-fundamentals"], 110),
+        ("large-language-models", "Large Language Models", "Intermediate", ["functions", "basic-data-structures"], 125),
+        ("prompt-engineering", "Prompt Engineering", "Beginner", ["programming-fundamentals"], 80),
+        ("rag-course", "Retrieval-Augmented Generation (RAG)", "Intermediate to advanced", ["functions", "basic-data-structures"], 130),
+        ("ai-agents-and-agentic-workflows", "AI Agents and Agentic Workflows", "Intermediate to advanced", ["conditional-statements", "functions"], 135),
+        ("model-evaluation", "Model Evaluation", "Intermediate", ["conditional-statements", "basic-data-structures"], 105),
+        ("responsible-ai", "Responsible AI", "Beginner to intermediate", ["conditional-statements"], 90),
+    ],
+    "Data Science and Analytics": [
+        ("data-science-fundamentals", "Data Science Fundamentals", "Beginner", ["variables-and-data-types", "basic-data-structures"], 115),
+        ("numpy-course", "NumPy", "Beginner to intermediate", ["variables-and-data-types", "loops"], 110),
+        ("pandas-course", "Pandas", "Beginner to intermediate", ["basic-data-structures", "loops"], 130),
+        ("matplotlib-course", "Matplotlib", "Beginner to intermediate", ["basic-data-structures"], 95),
+        ("data-visualization", "Data Visualization", "Beginner to intermediate", ["basic-data-structures"], 100),
+        ("statistics-and-probability", "Statistics and Probability", "Beginner to intermediate", ["variables-and-data-types"], 125),
+        ("exploratory-data-analysis", "Exploratory Data Analysis", "Intermediate", ["basic-data-structures", "loops"], 115),
+        ("power-bi", "Power BI", "Beginner to intermediate", ["basic-data-structures"], 105),
+        ("tableau-course", "Tableau", "Beginner to intermediate", ["basic-data-structures"], 105),
+        ("microsoft-excel", "Microsoft Excel", "Beginner", ["programming-fundamentals"], 90),
+        ("advanced-excel", "Advanced Excel", "Intermediate", ["conditional-statements"], 100),
+        ("data-analytics-with-sql", "Data Analytics with SQL", "Intermediate", ["basic-data-structures", "loops"], 115),
+    ],
+    "Cloud Computing and DevOps": [
+        ("cloud-computing-fundamentals", "Cloud Computing Fundamentals", "Beginner", ["programming-fundamentals"], 95),
+        ("aws-fundamentals", "AWS Fundamentals", "Beginner to intermediate", ["conditional-statements"], 130),
+        ("azure-fundamentals", "Microsoft Azure Fundamentals", "Beginner to intermediate", ["conditional-statements"], 130),
+        ("gcp-fundamentals", "Google Cloud Fundamentals", "Beginner to intermediate", ["conditional-statements"], 130),
+        ("linux-fundamentals", "Linux Fundamentals", "Beginner", ["programming-fundamentals"], 105),
+        ("git-and-github", "Git and GitHub", "Beginner", ["programming-fundamentals"], 85),
+        ("docker-course", "Docker", "Intermediate", ["variables-and-data-types", "functions"], 120),
+        ("kubernetes-course", "Kubernetes", "Intermediate to advanced", ["basic-data-structures", "conditional-statements"], 145),
+        ("ci-cd-course", "CI/CD", "Intermediate", ["functions", "conditional-statements"], 110),
+        ("jenkins-course", "Jenkins", "Intermediate", ["conditional-statements", "loops"], 100),
+        ("terraform-course", "Terraform", "Intermediate", ["basic-data-structures", "conditional-statements"], 120),
+        ("cloud-deployment", "Cloud Deployment", "Intermediate", ["functions", "conditional-statements"], 115),
+        ("monitoring-and-logging", "Monitoring and Logging", "Intermediate", ["loops", "conditional-statements"], 100),
+    ],
+    "Cybersecurity": [
+        ("cybersecurity-fundamentals", "Cybersecurity Fundamentals", "Beginner", ["programming-fundamentals"], 95),
+        ("networking-fundamentals", "Networking Fundamentals", "Beginner to intermediate", ["variables-and-data-types"], 115),
+        ("ethical-hacking-fundamentals", "Ethical Hacking Fundamentals", "Intermediate", ["conditional-statements", "loops"], 130),
+        ("web-application-security", "Web Application Security", "Intermediate", ["conditional-statements", "functions"], 120),
+        ("owasp-top-10", "OWASP Top 10", "Intermediate", ["conditional-statements", "basic-data-structures"], 115),
+        ("cryptography-fundamentals", "Cryptography Fundamentals", "Intermediate", ["variables-and-data-types", "loops"], 110),
+        ("secure-coding", "Secure Coding", "Intermediate", ["conditional-statements", "functions"], 120),
+        ("identity-and-access-management", "Identity and Access Management", "Intermediate", ["conditional-statements"], 100),
+        ("security-operations-fundamentals", "Security Operations Fundamentals", "Intermediate to advanced", ["loops", "basic-data-structures"], 115),
+    ],
+    "Software Engineering": [
+        ("data-structures", "Data Structures", "Intermediate", ["basic-data-structures", "loops"], 145),
+        ("algorithms-course", "Algorithms", "Intermediate to advanced", ["loops", "functions"], 150),
+        ("oop-course", "Object-Oriented Programming", "Beginner to intermediate", ["object-oriented-programming", "functions"], 130),
+        ("design-patterns", "Design Patterns", "Intermediate to advanced", ["object-oriented-programming"], 135),
+        ("sdlc-course", "Software Development Life Cycle", "Beginner", ["programming-fundamentals"], 85),
+        ("system-design-fundamentals", "System Design Fundamentals", "Intermediate to advanced", ["basic-data-structures", "functions"], 150),
+        ("software-testing", "Software Testing", "Beginner to intermediate", ["conditional-statements", "functions"], 100),
+        ("unit-testing", "Unit Testing", "Beginner to intermediate", ["functions", "conditional-statements"], 95),
+        ("integration-testing", "Integration Testing", "Intermediate", ["functions", "basic-data-structures"], 105),
+        ("agile-and-scrum", "Agile and Scrum", "Beginner", ["programming-fundamentals"], 75),
+        ("clean-code", "Clean Code", "Beginner to intermediate", ["functions", "conditional-statements"], 100),
+        ("git-collaboration", "Git Collaboration", "Beginner to intermediate", ["programming-fundamentals"], 85),
+    ],
+    "Mobile App Development": [
+        ("android-development", "Android Development", "Beginner to intermediate", ["object-oriented-programming", "functions"], 145),
+        ("kotlin-for-android", "Kotlin for Android", "Beginner to intermediate", ["object-oriented-programming", "functions"], 135),
+        ("flutter-course", "Flutter", "Beginner to intermediate", ["object-oriented-programming", "functions"], 140),
+        ("react-native-course", "React Native", "Intermediate", ["functions", "basic-data-structures"], 140),
+        ("ios-development", "iOS Development", "Intermediate", ["object-oriented-programming", "functions"], 145),
+        ("mobile-ui-ux", "Mobile UI/UX", "Beginner to intermediate", ["programming-fundamentals"], 95),
+        ("mobile-app-testing", "Mobile App Testing", "Intermediate", ["conditional-statements", "functions"], 100),
+    ],
+    "Other Professional Skills": [
+        ("ui-ux-design-fundamentals", "UI/UX Design Fundamentals", "Beginner", ["programming-fundamentals"], 90),
+        ("figma-course", "Figma", "Beginner", ["programming-fundamentals"], 85),
+        ("technical-documentation", "Technical Documentation", "Beginner", ["programming-fundamentals"], 80),
+        ("problem-solving", "Problem Solving", "Beginner to intermediate", ["programming-fundamentals", "conditional-statements"], 105),
+        ("communication-skills-for-developers", "Communication Skills for Developers", "Beginner", ["programming-fundamentals"], 75),
+        ("software-engineering-interview-prep", "Software Engineering Interview Preparation", "Intermediate to advanced", ["basic-data-structures", "functions", "loops"], 140),
+    ],
+}
